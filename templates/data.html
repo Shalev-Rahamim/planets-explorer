@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="main-container">
+    
+    <div class="header-wrapper">
+        <div class="header-badge">
+            <h2 class="page-title">🔍 Custom Data Explorer</h2>
+        </div>
+    </div>
+
+    {% if error_message %}
+    <div class="flash-error" role="alert">
+        <span><strong>⚠️ Error:</strong> {{ error_message }}</span>
+        <button type="button" class="btn-close-custom" onclick="this.parentElement.style.display='none'">✕</button>
+    </div>
+    {% endif %}
+
+    <div class="filter-box">
+        <form action="/data" method="get" id="filterForm">
+            <div class="row g-3">
+                
+                <div class="col-12">
+                    <div class="flex-header">
+    <h5 class="mb-0">Results Found: <span class="results-badge">{{ count }}</span></h5>
+    
+    <a href="/export/csv" class="btn btn-success btn-sm">
+        📄 Export to CSV
+    </a>
+</div>
+                    
+                    <div class="checkbox-grid">
+                        {% for col in all_columns %}
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="cols" value="{{ col }}" id="col_{{ col }}"
+                                {% if col in selected_cols %}checked{% endif %}>
+                            <label for="col_{{ col }}">{{ col.replace('_', ' ').title() }}</label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div class="col-12"><hr></div>
+
+                <div class="col-md-3 form-group">
+                    <label class="form-label">2. Filter Column</label>
+                    <select name="filter_col" class="form-select" id="filter_col_select">
+                        <option value="">(None)</option>
+                        <option value="year" {% if selected_filter_col == 'year' %}selected{% endif %}>Year</option>
+                        <option value="method" {% if selected_filter_col == 'method' %}selected{% endif %}>Method</option>
+                        <option value="mass" {% if selected_filter_col == 'mass' %}selected{% endif %}>Mass</option>
+                        <option value="orbital_period" {% if selected_filter_col == 'orbital_period' %}selected{% endif %}>Orbital Period</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2 form-group">
+                    <label class="form-label">Operator</label>
+                    <select name="op" class="form-select" id="op_select">
+                        <option value="==" {% if selected_op == '==' %}selected{% endif %}>=</option>
+                        <option value=">" {% if selected_op == '>' %}selected{% endif %}>&gt;</option>
+                        <option value="<" {% if selected_op == '<' %}selected{% endif %}>&lt;</option>
+                        <option value="contains" {% if selected_op == 'contains' %}selected{% endif %}>contains</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3 form-group">
+                    <label class="form-label">Value</label>
+                    
+                    <input type="text" name="value" id="value_input" class="form-control" 
+                           placeholder="Enter value..." value="{{ selected_value or '' }}">
+
+                    <select name="value" id="value_select" class="form-select" style="display: none;" disabled>
+                        <option value="">Select Method...</option>
+                        {% if methods_list %}
+                            {% for method in methods_list %}
+                            <option value="{{ method }}" {% if selected_value == method %}selected{% endif %}>{{ method }}</option>
+                            {% endfor %}
+                        {% endif %}
+                    </select>
+                </div>
+
+                <div class="col-md-2 form-group">
+                    <label class="form-label">Limit</label>
+                    <input type="number" name="limit" class="form-control" value="{{ request.query_params.get('limit', 20) }}">
+                </div>
+
+                <div class="col-md-2 form-group" style="align-self: flex-end;">
+                    <button type="submit" class="btn-primary-block">Apply Filters</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="app-card">
+        <div class="flex-header">
+            <h5 class="mb-0">Results Found: <span class="results-badge">{{ count }}</span></h5>
+            
+            <a href="/export/csv" class="btn btn-success btn-sm">
+                📄 Export to CSV
+            </a>
+        </div>
+        <div class="table-responsive">
+            {{ table_html | safe }}
+        </div>
+    </div>
+    
+    <div class="text-center mt-4 mb-5">
+        <a href="/" class="btn-back" style="display: inline-block; width: auto; padding: 10px 30px; background: white;">← Back to Home</a>
+    </div>
+</div>
+
+<script>
+// Toggle Checkboxes
+function toggleAll(checked) {
+    const checkboxes = document.querySelectorAll('input[name="cols"]');
+    checkboxes.forEach(cb => { cb.checked = checked; });
+}
+
+// Update UI
+function updateUI() {
+    const filterCol = document.getElementById('filter_col_select');
+    const valueInput = document.getElementById('value_input');
+    const valueSelect = document.getElementById('value_select');
+    const opSelect = document.getElementById('op_select');
+    const opOptions = opSelect.options;
+
+    if (filterCol.value === 'method') {
+        valueInput.style.display = 'none';
+        valueInput.disabled = true;
+        valueSelect.style.display = 'block';
+        valueSelect.disabled = false;
+        for (let i = 0; i < opOptions.length; i++) {
+            if (opOptions[i].value !== '==') opOptions[i].hidden = true;
+        }
+        opSelect.value = '==';
+    } else {
+        valueInput.style.display = 'block';
+        valueInput.disabled = false;
+        valueSelect.style.display = 'none';
+        valueSelect.disabled = true;
+        for (let i = 0; i < opOptions.length; i++) {
+            opOptions[i].hidden = false;
+        }
+    }
+}
+
+// Listeners
+document.addEventListener('DOMContentLoaded', updateUI);
+document.getElementById('filter_col_select').addEventListener('change', updateUI);
+</script>
+<style>
+    body {
+        background-image: url('/static/wallpapers/data.webp');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+    .filter-box, .app-card, .flash-error {
+        background-color: rgba(255, 255, 255, 0.92) !important;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(0,0,0,0.1);
+    }
+</style>
+{% endblock %}

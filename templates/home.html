@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="main-container" style="margin-top: 50px;">
+    <div class="app-card" style="text-align: center;">
+        <h1 class="page-title">Welcome to the Planets Dataset 🌍</h1>
+        <p style="color: #666; margin-bottom: 40px;">
+            Analyze data from over 1,000 exoplanets discovered by NASA.<br>
+            Please choose an action below:
+        </p>
+
+        <div class="row flex-center">
+            <div class="col-md-5">
+                <a href="/questions" class="action-card-btn btn-blue">
+                    📊 View Analysis Questions
+                </a>
+                <p class="small text-muted">Predefined plots and insights</p>
+            </div>
+
+            <div class="col-md-5">
+                <a href="/data" class="action-card-btn btn-green">
+                    🔍 Explore Data
+                </a>
+                <p class="small text-muted">Filter and search the raw table</p>
+            </div>
+        </div>
+    </div>
+    <div class="row flex-center mt-4">
+            <div class="col-md-8 text-center">
+                <hr style="opacity: 0.1; margin: 30px 0;">
+                
+                <h4 style="color: #ffffff; margin-bottom: 20px;">✨ Bonus Features</h4>
+                
+                <a href="/travel" class="action-card-btn" 
+                   style="background: linear-gradient(45deg, #ff9966, #ff5e62); border: none;">
+                    🚀 Intergalactic Travel Agent
+                    <div style="font-size: 0.8rem; font-weight: normal; margin-top: 5px;">
+                        Click to find your next vacation destination!
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=Wfoy_OvNDvw" target="_blank" class="action-card-btn" 
+                   style="background: linear-gradient(45deg, #000046, #1cb5e0); border: none; margin-top: 15px;">
+                    👨‍🚀 Experience a Spacewalk
+                    <div style="font-size: 0.8rem; font-weight: normal; margin-top: 5px;">
+                        Watch real footage from the ISS (Opens in YouTube)
+                    </div>
+                </a>
+
+            </div>
+        </div>
+</div>
+<style>
+    body {
+        background-image: url('./static/wallpapers/home.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed; 
+    }
+    .app-card {
+        background: rgba(255, 255, 255, 0.9) !important;
+        backdrop-filter: blur(5px); 
+    }
+</style>
+{% endblock %}

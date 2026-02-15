@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="main-container">
+    <div class="row mt-4">
+        <div class="col-md-3 sidebar-menu">
+            <h5 class="form-label">Select Question</h5>
+            <div class="mb-4">
+                {% for q in questions_list %}
+                <a href="/questions/{{ q.id }}" 
+                   class="menu-link {% if current_id == q.id %}active{% endif %}">
+                    {{ q.title }}
+                </a>
+                {% endfor %}
+            </div>
+            
+            <a href="/" class="btn-back">← Back Home</a>
+        </div>
+
+        <div class="col-md-9 px-4">
+            {% if not result %}
+                <div class="flash-info">
+                    <h4>👈 Please select a question from the menu</h4>
+                </div>
+            {% else %}
+                <h2 style="color: var(--primary);">{{ result.title }}</h2>
+                <p class="lead text-white" style="text-shadow: 1px 1px 4px black;">{{ result.description }}</p>
+                <hr class="my-4" />
+
+                <div class="row">
+                    <div class="col-lg-7">
+                        <div class="app-card p-2">
+                            <img src="/static/plots/{{ result.plot_filename }}" 
+                                 class="plot-img" 
+                                 alt="Analysis Plot" />
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-5">
+                        <div class="app-card">
+                            <h5 class="mb-3">Summary Data</h5>
+                            <div class="table-responsive">
+                                {{ result.table_html | safe }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<style>
+    body {
+        background-image: url('/static/wallpapers/page.jpeg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+    .sidebar-menu, .app-card, .flash-info {
+        background-color: rgba(255, 255, 255, 0.92) !important; 
+        backdrop-filter: blur(5px);
+        border-radius: 8px;
+    }
+
+    .sidebar-menu {
+        padding: 20px;
+        height: 100%;
+    }
+    .table th {
+        text-align: center !important;
+        vertical-align: middle;
+    }
+    .table td {
+        text-align: center !important;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,241 @@
+    /* --- Global Settings --- */
+    :root {
+        --primary: #0d6efd;
+        --secondary: #6c757d;
+        --danger: #dc3545;
+        --success: #198754;
+        --bg-light: #f8f9fa;
+        --border: #dee2e6;
+    }
+
+    body {
+        background-color: var(--bg-light);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #212529;
+    }
+
+    a { text-decoration: none; }
+
+    /* --- Layout Containers --- */
+    .main-container {
+        max-width: 1600px; /* Wide layout */
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .app-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    /* --- Headers & Flexbox --- */
+    .page-title {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        color: #333;
+    }
+
+    .flex-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .flex-center {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+
+    /* --- Custom Alerts --- */
+    .flash-error {
+        background-color: #f8d7da;
+        color: #842029;
+        border: 1px solid #f5c6cb;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .flash-info {
+        background-color: #cff4fc;
+        color: #055160;
+        border: 1px solid #b6effb;
+        padding: 2rem;
+        border-radius: 8px;
+        text-align: center;
+        margin-top: 3rem;
+    }
+
+    .btn-close-custom {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        color: inherit;
+        opacity: 0.5;
+        cursor: pointer;
+    }
+    .btn-close-custom:hover { opacity: 1; }
+
+    /* --- Buttons --- */
+    .btn-primary-block {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        width: 100%;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+    .btn-primary-block:hover { background-color: #0b5ed7; }
+
+    .btn-back {
+        display: block;
+        width: 100%;
+        padding: 8px;
+        text-align: center;
+        border: 1px solid var(--secondary);
+        color: var(--secondary);
+        border-radius: 6px;
+        margin-top: 1rem;
+        transition: 0.2s;
+    }
+    .btn-back:hover { background-color: var(--secondary); color: white; }
+
+    .btn-text {
+        background: none;
+        border: none;
+        color: var(--primary);
+        cursor: pointer;
+        font-size: 0.9rem;
+        padding: 0 5px;
+    }
+    .btn-text:hover { text-decoration: underline; }
+    .btn-text.danger { color: var(--danger); }
+
+    /* --- Sidebar Menu --- */
+    .sidebar-menu {
+        border-right: 1px solid var(--border);
+        padding-right: 20px;
+        min-height: 50vh;
+    }
+
+    .menu-link {
+        display: block;
+        padding: 12px 20px;
+        color: #495057;
+        border: 1px solid var(--border);
+        margin-top: -1px;
+        background: white;
+        transition: 0.2s;
+    }
+    .menu-link:first-child { border-radius: 5px 5px 0 0; }
+    .menu-link:last-child { border-radius: 0 0 5px 5px; }
+
+    .menu-link:hover {
+        background-color: #e9ecef;
+    }
+
+    .menu-link.active {
+        background-color: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        font-weight: bold;
+    }
+
+    /* --- Filter Form Components --- */
+    .filter-box {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+    }
+
+    .checkbox-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px;
+        background: var(--bg-light);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+    }
+
+    .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+    .form-control, .form-select {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+    }
+
+    /* --- Home Action Cards --- */
+    .action-card-btn {
+        display: block;
+        padding: 2rem;
+        text-align: center;
+        border-radius: 8px;
+        color: white;
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: 0.2s;
+    }
+    .btn-blue { background-color: var(--primary); }
+    .btn-green { background-color: var(--success); }
+    .action-card-btn:hover { opacity: 0.9; transform: translateY(-2px); color: white; }
+
+    /* --- Images & Badges --- */
+    .results-badge {
+        background-color: var(--primary);
+        color: white;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.85em;
+    }
+
+    .plot-img {
+        width: 100%;
+        border-radius: 4px;
+        border: 1px solid #eee;
+    }
+
+    /* --- Floating Header (New) --- */
+    .header-wrapper {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .header-badge {
+        background-color: rgba(255, 255, 255, 0.95); 
+        padding: 15px 30px;
+        border-radius: 50px;     
+        display: inline-block;    
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+        backdrop-filter: blur(5px); 
+    }
+
+    .header-badge .page-title {
+        margin-bottom: 0;
+        font-weight: 700;
+        color: #2c3e50;
+    }
