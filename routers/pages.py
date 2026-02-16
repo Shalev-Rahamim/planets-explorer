@@ -26,10 +26,8 @@ async def questions_page(request: Request):
 @router.get("/questions/{question_id}")
 async def question_result(request: Request, question_id: int):
     questions_list = analysis_service._get_questions_list()
-
     output = analysis_service._run_question(question_id)
     result = None
-
     if output:
         title, description, table_html, plot_filename = output
         result = {

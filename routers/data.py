@@ -55,8 +55,6 @@ async def data_explorer(
         "data.html",
         {
             "request": request,
-            "title": "Custom Data Explorer",
-            "active_page": "data",
             "table_html": table_html,
             "count": len(filtered_df),
             "all_columns": all_columns,

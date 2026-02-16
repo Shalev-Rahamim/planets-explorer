@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .page-404-container {
+        background-image: url("{{ url_for('static', path='/wallpapers/404.jpg') }}");
+        background-size: cover;      
+        background-position: center; 
+        background-repeat: no-repeat;
+        min-height: 85vh;          
+        display: flex;               
+        align-items: center;       
+        justify-content: center;    
+        border-radius: 15px;        
+        margin-top: 20px;
+    }
+
+    .text-overlay {
+        background-color: rgba(0, 0, 0, 0.7); 
+        padding: 3rem;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.1); 
+        box-shadow: 0 0 30px rgba(0,0,0,0.8); 
+    }
+</style>
+
+<div class="container-fluid page-404-container text-white">
+    <div class="text-center text-overlay">
+        <h1 class="display-1 fw-bold text-warning" style="text-shadow: 0 0 15px rgba(255,193,7,0.5);">404</h1>
+        <h2 class="mb-4 fw-bold">Oops! Planet Not Found</h2>
+        <p class="lead mb-5">The page you are looking for might have been swallowed by a black hole.</p>
+        
+        <a href="/" class="btn btn-warning btn-lg fw-bold px-5 shadow">🚀 Return to Earth (Home)</a>
+    </div>
+</div>
+{% endblock %}

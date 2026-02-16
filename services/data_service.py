@@ -25,16 +25,12 @@ class DataService:
         op=None,
         value=None,
         limit=20,
-        sort_by=None,
-        order="desc",
     ):
         df_copy = self.df.copy()
 
         # 1. Apply Filters
         if filter_col and op and value and filter_col in df_copy.columns:
-
             is_numeric_col = pd.api.types.is_numeric_dtype(df_copy[filter_col])
-
             # Numeric Column Logic
             if is_numeric_col:
                 if op == "contains":
@@ -43,7 +39,7 @@ class DataService:
                         .astype(str)
                         .str.contains(str(value), case=False, na=False)
                     ]
-                elif op in ["==", ">", "<", ">=", "<="]:
+                elif op in ["==", ">", "<"]:
                     try:
                         value_float = float(value)
                     except ValueError:
@@ -69,19 +65,14 @@ class DataService:
                         .str.contains(str(value), case=False, na=False)
                     ]
 
-        # 2. Sort Data
-        if sort_by and (sort_by in df_copy.columns):
-            is_ascending = True if order == "asc" else False
-            df_copy = df_copy.sort_values(by=sort_by, ascending=is_ascending)
-
-        # 3. Select Columns
+        # 2. Select Columns
         if cols:
             cols_list = [c.strip() for c in cols.split(",")]
             valid_cols = [c for c in cols_list if c in self.df.columns]
             if valid_cols:
                 df_copy = df_copy[valid_cols]
 
-        # 4. Apply Limit
+        # 3. Apply Limit
         try:
             limit = int(limit)
         except (ValueError, TypeError):
